@@ -16,3 +16,26 @@ Suggested modules:
 - tests/ — unit and integration tests
 
 Never commit secrets or private researcher data.
+# Source Code
+
+The first UI slice is scaffolded with Vite, React and TypeScript.
+
+## Run locally
+```bash
+npm install
+npm run dev
+```
+
+Open the local Vite URL in a browser. To create a production build:
+```bash
+npm run build
+npm run preview
+```
+
+## Current screen
+Responsive three-step player profile setup:
+1. Display name (optional; nickname allowed).
+2. Player pathway (MSc 1/2/3-equivalent, PhD, faculty, external institution, independent/guest).
+3. Affiliation and fictional in-game research house.
+
+The demo saves profile data to browser localStorage on the current device only. It does not provide authentication, cloud sync, cross-device saves or multiplayer. Do not enter sensitive personal data. This is a prototype, not a production account system.
