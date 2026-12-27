@@ -78,3 +78,21 @@ Players may join through distinct, respectful pathways:
 - Independent researcher / guest
 
 These are **player pathways**, not a ranking of human worth or scientific ability. The game should adapt onboarding, recommended missions and learning support to the selected pathway while keeping shared campaign objectives accessible to everyone. A player pathway is separate from institutional affiliation. See [Player Pathways and Cross-Device Design](docs/PLAYER_PATHWAYS_AND_CROSS_DEVICE.md).
+
+## Run the prototype locally
+
+The initial responsive player-profile prototype is scaffolded with Vite, React and TypeScript.
+
+```bash
+npm install
+npm run dev
+```
+
+Use the local URL printed by Vite. To verify a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+The current demo profile is stored in the browser on the current device only. Authentication, cloud sync, cross-device saves and multiplayer are planned—not implemented.
