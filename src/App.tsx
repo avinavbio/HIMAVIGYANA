@@ -1,101 +1,24 @@
-import { useState } from 'react'
-import { Atom, BookOpen, ChevronRight, CircleHelp, Compass, GraduationCap, Landmark, MonitorSmartphone, ShieldCheck, Sparkles, Users, X } from 'lucide-react'
-
-type Pathway = 'MSc Year 1' | 'MSc Year 2' | 'MSc Year 3 / equivalent' | 'PhD researcher' | 'Faculty / Professor' | 'Student or researcher from another institution' | 'Independent researcher / guest'
-type Affiliation = 'CUHP' | 'Another institution' | 'Independent' | 'Prefer not to say'
-type House = 'ANVIKSHA' | 'SUTRIX' | 'MANOVIA' | 'TATTVARA' | 'DRAVYA' | 'YANTRIKA' | 'Guest / unassigned'
-
-const pathways: {name: Pathway; detail: string}[] = [
-  {name:'MSc Year 1',detail:'Foundations, guided exploration and scientific vocabulary'},
-  {name:'MSc Year 2',detail:'Applied methods, interpretation and interdisciplinary work'},
-  {name:'MSc Year 3 / equivalent',detail:'Independent project thinking and research synthesis'},
-  {name:'PhD researcher',detail:'Critical appraisal, reproducibility and advanced research design'},
-  {name:'Faculty / Professor',detail:'Mentorship, peer review and optional challenge authoring'},
-  {name:'Student or researcher from another institution',detail:'Join cross-institution teams without claiming CUHP affiliation'},
-  {name:'Independent researcher / guest',detail:'Open learning and public campaign participation'}
-]
-const houses: {name:House; field:string; color:string}[] = [
-  {name:'ANVIKSHA',field:'Structural bioinformatics',color:'#8cb8df'},
-  {name:'SUTRIX',field:'Protein engineering',color:'#d9b66d'},
-  {name:'MANOVIA',field:'Neuroscience',color:'#b5a0dc'},
-  {name:'TATTVARA',field:'Systems biology',color:'#9ac9a6'},
-  {name:'DRAVYA',field:'Molecular biology & drug discovery',color:'#d99a91'},
-  {name:'YANTRIKA',field:'Computational bioinformatics',color:'#83c8c9'},
-  {name:'Guest / unassigned',field:'Join without selecting a house',color:'#aab4c0'}
-]
-
-export default function App() {
-  const [step,setStep] = useState(0)
-  const [name,setName] = useState('')
-  const [pathway,setPathway] = useState<Pathway>('MSc Year 1')
-  const [affiliation,setAffiliation] = useState<Affiliation>('Prefer not to say')
-  const [institution,setInstitution] = useState('')
-  const [house,setHouse] = useState<House>('Guest / unassigned')
-  const [publicProfile,setPublicProfile] = useState(false)
-  const [saved,setSaved] = useState(false)
-  const [showHelp,setShowHelp] = useState(false)
-
-  const selected = pathways.find(p=>p.name===pathway)!
-  const chosenHouse = houses.find(h=>h.name===house)!
-  const next = () => setStep(s=>Math.min(2,s+1))
-  const back = () => setStep(s=>Math.max(0,s-1))
-  const saveProfile = () => {
-    const profile = {displayName:name.trim() || 'Research Explorer', pathway, affiliation, institution:affiliation==='Another institution'?institution.trim():'', house, publicProfile, profileVersion:1}
-    localStorage.setItem('himavigyana-player-profile',JSON.stringify(profile))
-    setSaved(true)
-  }
-
-  return <main className="app-shell">
-    <header className="topbar">
-      <a className="brand" href="#" aria-label="HIMAVIGYANA home"><span className="brand-mark"><Atom size={21}/></span><span>HIMAVIGYĀNA<small>KNOWLEDGE WITHOUT BOUNDARIES</small></span></a>
-      <div className="top-actions"><span className="status"><i/> PRE-ALPHA</span><button className="icon-button" onClick={()=>setShowHelp(true)} aria-label="Help"><CircleHelp size={19}/></button></div>
-    </header>
-
-    <section className="hero">
-      <div className="hero-copy">
-        <div className="eyebrow"><Sparkles size={14}/> RESEARCH ALLIANCE NETWORK</div>
-        <h1>Every mind has<br/><em>a place in discovery.</em></h1>
-        <p>Create a player profile to enter a shared world of scientific exploration. Your academic pathway guides the learning experience—not your value or your score.</p>
-        <div className="hero-points"><span><MonitorSmartphone size={16}/> Phone · Tablet · Laptop</span><span><Users size={16}/> Cross-institution play</span></div>
-      </div>
-      <div className="hero-art" aria-label="Abstract scientific network illustration">
-        <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="core"><Atom size={56}/></div>
-        <span className="node node-a">STRUCTURE</span><span className="node node-b">NEURO</span><span className="node node-c">SYSTEMS</span><span className="node node-d">DATA</span>
-      </div>
-    </section>
-
-    <section className="onboard">
-      <div className="form-head"><div><div className="eyebrow">PLAYER SETUP · STEP {step+1} OF 3</div><h2>{step===0?'Your player identity':step===1?'Your research pathway':'Your research affiliation'}</h2></div><span className="step-count">{String(step+1).padStart(2,'0')} / 03</span></div>
-      <div className="progress"><span style={{width:`${(step+1)*33.333}%`}}/></div>
-
-      {step===0 && <div className="form-section">
-        <label className="field-label" htmlFor="display-name">DISPLAY NAME <span>Optional</span></label>
-        <input id="display-name" value={name} onChange={e=>setName(e.target.value)} placeholder="How should other players see you?" maxLength={40}/>
-        <p className="field-note">You can use a nickname. Your legal name is not required.</p>
-        <div className="privacy-note"><ShieldCheck size={18}/><span><b>Privacy by design</b>Your profile is private in this prototype. No account or real identity verification is required.</span></div>
-      </div>}
-
-      {step===1 && <div className="form-section">
-        <p className="intro-note">Choose the pathway that best describes your current learning or research stage. You can change it later.</p>
-        <div className="pathway-grid">{pathways.map((p,i)=><button key={p.name} className={pathway===p.name?'path-card selected':'path-card'} onClick={()=>setPathway(p.name)}><span className="path-icon">{i===4?<Landmark size={19}/>:i===5?<Users size={19}/>:i===6?<Compass size={19}/>:<GraduationCap size={19}/>}</span><span className="path-text"><b>{p.name}</b><small>{p.detail}</small></span><span className="radio-dot"/></button>)}</div>
-      </div>}
-
-      {step===2 && <div className="form-section">
-        <label className="field-label" htmlFor="affiliation">REAL-WORLD AFFILIATION</label>
-        <select id="affiliation" value={affiliation} onChange={e=>setAffiliation(e.target.value as Affiliation)}><option>Prefer not to say</option><option>CUHP</option><option>Another institution</option><option>Independent</option></select>
-        {affiliation==='Another institution' && <><label className="field-label second-label" htmlFor="institution">INSTITUTION NAME <span>Optional</span></label><input id="institution" value={institution} onChange={e=>setInstitution(e.target.value)} placeholder="Enter university or organisation" maxLength={100}/></>}
-        <label className="field-label second-label">IN-GAME RESEARCH HOUSE</label>
-        <div className="house-grid">{houses.map(h=><button key={h.name} className={house===h.name?'house-card chosen':'house-card'} onClick={()=>setHouse(h.name)}><span className="house-dot" style={{background:h.color}}/><b>{h.name}</b><small>{h.field}</small></button>)}</div>
-        <label className="privacy-toggle"><input type="checkbox" checked={publicProfile} onChange={e=>setPublicProfile(e.target.checked)}/><span><b>Show my pathway on my public player profile</b><small>Off by default. Your real-world affiliation is never made public by this setting.</small></span></label>
-      </div>}
-
-      <div className="form-footer"><button className="back-button" onClick={back} disabled={step===0}>Back</button>{step<2?<button className="primary-button" onClick={next}>Continue <ChevronRight size={17}/></button>:<button className="primary-button" onClick={saveProfile}>Save player profile <ChevronRight size={17}/></button>}</div>
-      {saved && <div className="success-panel"><ShieldCheck size={20}/><div><b>Local profile saved</b><p>Your demo profile is stored on this device only. Cross-device account sync is not implemented yet.</p><button onClick={()=>setSaved(false)}>Edit profile</button></div></div>}
-    </section>
-
-    <section className="preview-strip"><div className="preview-title"><BookOpen size={17}/><span>YOUR PATHWAY PREVIEW</span></div><div className="preview-content"><div><small>SELECTED PATHWAY</small><b>{pathway}</b><p>{selected.detail}</p></div><div><small>IN-GAME HOUSE</small><b style={{color:chosenHouse.color}}>{house}</b><p>{chosenHouse.field}</p></div></div></section>
-    <footer><span>HIMAVIGYĀNA · CONCEPT PROTOTYPE 0.1.1</span><span>Scientific integrity · Collaboration · Respect</span></footer>
-
-    {showHelp && <div className="modal-backdrop" onClick={()=>setShowHelp(false)}><div className="help-modal" onClick={e=>e.stopPropagation()}><button className="close-button" onClick={()=>setShowHelp(false)} aria-label="Close"><X size={18}/></button><div className="eyebrow">PLAYER SETUP GUIDE</div><h3>Three choices. No hierarchy.</h3><p><b>Player pathway</b> adapts learning support. <b>Affiliation</b> tells the game whether you are with CUHP, another institution or independent. <b>Research house</b> is your fictional in-game team. They are separate by design.</p><p>This prototype saves a demo profile locally in this browser. It does not create a GitHub or game account and does not synchronise between devices.</p><button className="primary-button" onClick={()=>setShowHelp(false)}>Got it</button></div></div>}
-  </main>
+import {useState} from 'react'
+import {Atom,BookOpen,BrainCircuit,ChevronRight,Compass,FlaskConical,Globe2,Layers3,Menu,Network,Search,Shield,Star,Users,X,Zap} from 'lucide-react'
+const houses=[{id:'ANVIKSHA',field:'Structural bioinformatics',color:'#8cb8df',initial:'A'},{id:'SUTRIX',field:'Protein engineering',color:'#d9b66d',initial:'S'},{id:'MANOVIA',field:'Neuroscience',color:'#b5a0dc',initial:'M'},{id:'TATTVARA',field:'Systems biology',color:'#9ac9a6',initial:'T'},{id:'DRAVYA',field:'Molecular biology & drug discovery',color:'#d99a91',initial:'D'},{id:'YANTRIKA',field:'Computational bioinformatics',color:'#83c8c9',initial:'Y'}]
+const missions=[{title:'Mapping the protein-folding frontier',area:'STRUCTURAL BIOINFORMATICS',level:'Intermediate',reward:'120 RP',icon:'structure',desc:'Compare structural evidence and identify where computational predictions need experimental validation.'},{title:'Decoding neural resilience',area:'NEUROSCIENCE',level:'Advanced',reward:'180 RP',icon:'neuro',desc:'Integrate molecular and systems-level evidence to investigate mechanisms of neural adaptation.'},{title:'A systems view of antimicrobial resistance',area:'SYSTEMS BIOLOGY',level:'Collaborative',reward:'200 RP',icon:'systems',desc:'Build a cross-disciplinary evidence map linking molecular mechanisms, pathways and population-level observations.'}]
+const fallback={displayName:'Research Explorer',pathway:'MSc Year 1',affiliation:'Prefer not to say',house:'TATTVARA'}
+export default function App(){
+ const [profile]=useState(()=>{try{return {...fallback,...JSON.parse(localStorage.getItem('himavigyana-player-profile')||'{}')}}catch{return fallback}})
+ const [tab,setTab]=useState('Overview'),[joined,setJoined]=useState<string[]>([]),[notice,setNotice]=useState(''),[mobileMenu,setMobileMenu]=useState(false),[query,setQuery]=useState(''),[showAll,setShowAll]=useState(false),[showHelp,setShowHelp]=useState(false)
+ const house=houses.find(h=>h.id===profile.house)||houses[3]
+ const nav=[['Overview',Compass],['Research map',Globe2],['Missions',FlaskConical],['Alliance',Users],['Research codex',BookOpen]]
+ const join=(title:string)=>{setJoined(v=>v.includes(title)?v:[...v,title]);setNotice('Mission added to your research queue. This demo action is session-only.')}
+ const visible=missions.filter(m=>(m.title+' '+m.area).toLowerCase().includes(query.toLowerCase()))
+ return <main className="command-shell"><header className="cmd-top"><a className="cmd-brand" href="#"><span><Atom size={22}/></span><b>HIMAVIGYĀNA<small>RESEARCH ALLIANCE</small></b></a><div className="cmd-search"><Search size={16}/><input aria-label="Search missions" placeholder="Search research missions..." value={query} onChange={e=>setQuery(e.target.value)}/></div><button className="cmd-avatar" onClick={()=>setShowHelp(true)}>{(profile.displayName||'R').slice(0,1).toUpperCase()}</button><button className="cmd-menu" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="Toggle navigation"><Menu/></button></header>
+ <div className="cmd-layout"><aside className={mobileMenu?'cmd-sidebar open':'cmd-sidebar'}><div className="side-label">COMMAND</div>{nav.map(([label,Icon])=><button key={label as string} className={tab===label?'nav-item active':'nav-item'} onClick={()=>{setTab(label as string);setMobileMenu(false)}}><Icon size={17}/>{label as string}{label==='Missions'&&<span className="nav-count">{joined.length}</span>}</button>)}<div className="side-divider"/><div className="side-label">YOUR RESEARCH HOUSE</div>{houses.map(h=><div className="house-line" key={h.id}><i style={{background:h.color}}/>{h.id}{h.id===house.id&&<span>YOU</span>}</div>)}<div className="side-bottom"><Shield size={16}/><span>PRE-ALPHA<br/><b>Prototype environment</b></span></div></aside>
+ <section className="cmd-main"><div className="cmd-welcome"><div><div className="cmd-eyebrow"><span/> CAMPAIGN NETWORK · SEASON 01</div><h1>{tab==='Overview'?<>Welcome to the<br/><em>research frontier.</em></>:tab}</h1><p>{tab==='Overview'?'A shared scientific challenge. Six areas of expertise. One alliance built through discovery.':'Explore '+tab.toLowerCase()+' and coordinate your next research contribution.'}</p></div><div className="season-card"><div className="season-icon"><Network size={23}/></div><small>ACTIVE CAMPAIGN</small><b>Biological Complexity</b><span>Interdisciplinary alliance</span><div className="season-progress"><i/></div><small>CAMPAIGN PREPARATION · 24%</small></div></div>
+ <div className="cmd-stats"><div><span>RESEARCH POINTS</span><b>0 <small>RP</small></b><i><Zap size={13}/> Earn through missions</i></div><div><span>MISSIONS QUEUED</span><b>{joined.length.toString().padStart(2,'0')}</b><i><BookOpen size={13}/> Your active work</i></div><div><span>ALLIANCE STATUS</span><b>Initiate</b><i><Users size={13}/> Shared campaign</i></div><div><span>RESEARCH RANK</span><b>Unranked</b><i><Star size={13}/> Build your record</i></div></div>
+ <div className="cmd-section-head"><div><div className="cmd-eyebrow">YOUR POSITION</div><h2>Player command profile</h2></div><button className="text-action" onClick={()=>setShowHelp(true)}>Profile details <ChevronRight size={15}/></button></div>
+ <div className="profile-panel"><div className="profile-mark" style={{color:house.color,borderColor:house.color+'66'}}>{house.initial}</div><div className="profile-info"><b>{profile.displayName}</b><span>{profile.pathway} · {profile.affiliation}</span><small>RESEARCH HOUSE · <strong style={{color:house.color}}>{house.id}</strong> — {house.field}</small></div><div className="profile-badge">NEW RESEARCHER</div></div>
+ <div className="cmd-section-head mission-heading"><div><div className="cmd-eyebrow">FIELD OPERATIONS</div><h2>Available research missions</h2></div><button className="text-action" onClick={()=>setShowAll(!showAll)}>{showAll?'Show featured':'View all missions'} <ChevronRight size={15}/></button></div>
+ <div className="mission-grid">{visible.slice(0,showAll?missions.length:2).map((m,i)=><article className="mission-card" key={m.title}><div className={'mission-art art-'+i}><div className="art-orbit"/>{m.icon==='neuro'?<BrainCircuit size={36}/>:m.icon==='systems'?<Layers3 size={36}/>:<Atom size={36}/>}<span>RESEARCH FRONTIER / 0{i+1}</span></div><div className="mission-body"><div className="mission-area">{m.area}</div><h3>{m.title}</h3><p>{m.desc}</p><div className="mission-meta"><span>{m.level}</span><b>{m.reward}</b></div><button className={joined.includes(m.title)?'mission-join joined':'mission-join'} onClick={()=>join(m.title)}>{joined.includes(m.title)?'Added to research queue':'Join mission'} <ChevronRight size={15}/></button></div></article>)}</div>{visible.length===0&&<div className="empty-state">No missions match that search.</div>}
+ <div className="cmd-lower"><section><div className="cmd-section-head"><div><div className="cmd-eyebrow">INTERDISCIPLINARY NETWORK</div><h2>Six houses. Shared purpose.</h2></div></div><div className="house-grid-cmd">{houses.map(h=><div className="house-tile" key={h.id}><i style={{background:h.color}}/><b>{h.id}</b><small>{h.field}</small></div>)}</div></section><section className="alliance-card"><div className="cmd-eyebrow">ALLIANCE DIRECTIVE</div><h3>No single discipline solves a complex biological challenge alone.</h3><p>Bring complementary methods together, challenge assumptions and build conclusions from evidence.</p><button onClick={()=>setTab('Alliance')}>Explore alliance <ChevronRight size={15}/></button></section></div>
+ {notice&&<div className="cmd-notice"><Shield size={17}/>{notice}<button onClick={()=>setNotice('')} aria-label="Dismiss"><X size={15}/></button></div>}<footer className="cmd-footer">HIMAVIGYĀNA · PRE-ALPHA PROTOTYPE <span>Scientific integrity · Collaboration · Respect</span></footer></section></div>
+ {showHelp&&<div className="cmd-modal-back" onClick={()=>setShowHelp(false)}><div className="cmd-modal" onClick={e=>e.stopPropagation()}><button className="cmd-close" onClick={()=>setShowHelp(false)}><X/></button><div className="cmd-eyebrow">PLAYER PROFILE</div><h2>{profile.displayName}</h2><p><b>Pathway:</b> {profile.pathway}</p><p><b>Affiliation:</b> {profile.affiliation}</p><p><b>Research house:</b> {house.id} — {house.field}</p><p className="muted">This is a front-end prototype. Scores, missions and queue changes are illustrative and are not synchronised between devices.</p><button className="cmd-primary" onClick={()=>setShowHelp(false)}>Close profile</button></div></div>}</main>
 }
