@@ -63,3 +63,27 @@ Keyboard navigation, scalable text, colour-blind-safe indicators, captions/alt t
 
 ## Non-goals
 No real-world warfare simulation; no ranking real teachers by personal worth; no clinical advice; no claim of treatment efficacy from in-silico predictions.
+
+
+## 13. Player pathways and participation
+
+The game supports MSc Year 1, MSc Year 2, MSc Year 3/equivalent, PhD researcher, faculty/professor, student or researcher from another institution, and independent/guest pathways. These tailor onboarding, terminology, recommended missions, optional hints and progression goals. They must not create a hierarchy of intelligence, authority or scientific worth. Outcomes depend on decisions, evidence and collaboration.
+
+A player may choose a learning pathway separately from institutional affiliation or in-game institution. A PhD researcher from another university can join a cross-institution team without claiming a CUHP affiliation. Allow a guest/independent route. MSc year labels must be configurable because programme structures differ.
+
+## 14. Cross-device experience
+
+Target phone, tablet and laptop/desktop browsers from the beginning:
+- Phone: compact map, bottom navigation, concise panels and one-handed actions.
+- Tablet: expanded map and side panels; support portrait and landscape.
+- Laptop/desktop: full strategic map, persistent sidebars and keyboard shortcuts.
+- Avoid hover-only interactions; all essential actions must work with touch and keyboard.
+- Provide accessible text sizes, contrast, reduced motion and screen-reader labels.
+
+The first milestone should be a responsive web app. PWA installability and offline play can be evaluated after the core prototype. Native mobile apps are a later option, not a launch dependency.
+
+## 15. Shared accounts and multiplayer
+
+Design the data model for a player to access the same campaign on multiple devices. Cloud sync, authentication and cooperative multiplayer are later implementation phases; do not imply they exist until built and tested.
+
+Potential modes: solo campaign with AI institutions; cooperative alliance with players from different institutions; classroom/cohort season; research-group campaign; open inter-institution challenge. Include invite codes, clear host permissions and contribution logs. Private cohort spaces should be invite-only. Do not expose academic status or personal profile publicly by default.
