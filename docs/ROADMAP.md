@@ -57,3 +57,19 @@ Dates are intentionally omitted until effort and team availability are estimated
 
 ## Scope control
 Do not start multiplayer, elaborate 3D maps or a huge paper database before the vertical slice works.
+
+
+## Cross-device and player pathway requirements
+- [ ] Responsive phone, tablet and laptop layouts.
+- [ ] Touch-first map controls; no hover-only essential actions.
+- [ ] Player pathway selection: MSc 1, MSc 2, MSc 3/equivalent, PhD, faculty, external institution, independent/guest.
+- [ ] Separate player pathway from institutional affiliation and in-game institution.
+- [ ] Adapt onboarding and recommended missions without ranking players by status.
+- [ ] Test Android and iOS browser viewports plus desktop browsers.
+
+## Later platform milestones
+- [ ] PWA installability assessment.
+- [ ] Authentication and cloud campaign sync.
+- [ ] Cooperative inter-institution multiplayer.
+- [ ] Cohort/classroom spaces and invite-only research group campaigns.
+- [ ] Privacy, moderation, account export and deletion review.
