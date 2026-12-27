@@ -62,3 +62,19 @@ Build a small vertical slice: one Biological Complexity campaign, six institutio
 
 ## Contributing
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/TEAM_ONBOARDING.md](docs/TEAM_ONBOARDING.md) before contributing. Research content requires verification under the evidence policy.
+
+
+## Cross-device and player pathways
+
+The game is planned for **phones, tablets and laptops/desktops**. The interface should be responsive and touch-first where appropriate, with the same campaign account and save available across devices once cloud saves are implemented. The initial prototype should work in a mobile browser as well as on desktop; native apps are not required for the first release.
+
+Players may join through distinct, respectful pathways:
+- MSc Year 1
+- MSc Year 2
+- MSc Year 3 / integrated or equivalent postgraduate stage (final label to be configurable by institution)
+- PhD researcher
+- Faculty / Professor
+- Researcher or student from another institution
+- Independent researcher / guest
+
+These are **player pathways**, not a ranking of human worth or scientific ability. The game should adapt onboarding, recommended missions and learning support to the selected pathway while keeping shared campaign objectives accessible to everyone. A player pathway is separate from institutional affiliation. See [Player Pathways and Cross-Device Design](docs/PLAYER_PATHWAYS_AND_CROSS_DEVICE.md).
